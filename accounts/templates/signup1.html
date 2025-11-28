@@ -1,0 +1,94 @@
+{% extends 'base01.html' %}
+
+{% load static %}
+
+{% block title %}サインイン{% endblock %}
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="#!">Start Bootstrap</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#!">About</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="#!">All Products</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" href="#!">Popular Items</a></li>
+                                <li><a class="dropdown-item" href="#!">New Arrivals</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex">
+                        <button class="btn btn-outline-dark" type="submit">
+                            <i class="bi-cart-fill me-1"></i>
+                            Cart
+                            <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">{% block title1 %}サインイン{% endblock %}</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">{% block sab %}{% endblock %}</p>
+                </div>
+            </div>
+        </header>
+        {% block contents %}
+        <!-- Bootstrapのグリッドシステム -->
+        <hr>
+        <div class="container">
+        <!-- 行を配置 -->
+            <div class="row">
+          <!-- 列の左右に余白offset-2を入れる -->
+            <div class="col offset-2">
+                <h3>サインアップ</h3>
+            <!-- サインアップのフォームを配置 -->
+                <form method = "post">
+                {% csrf_token %}
+              <!-- formからフィールドを取り出す -->
+                {% for field in form %}
+               <p>
+                 <!-- ラベルを出力 -->
+                    {{ field.label_tag }}<br>
+                 <!-- <input>タグを出力 -->
+                    {{ field }}
+                 <!-- help_textを出力 -->
+                    {% if field.help_text %}
+                    <small style="color: grey">{{ field.help_text }}</small>
+                    {% endif %}
+                 <!-- エラー発生時のテキストerrorsを出力 -->
+                    {% for error in field.errors %}
+                    <p style="color: red">{{ error }}</p>
+                    {% endfor %}
+                </p>
+                {% endfor %}
+                <p style="color:red">
+                ※メールアドレスはパスワードをリセットする際に必要になりますので、
+                登録をお願いします。
+                </p>
+              <!-- Sign upボタンを出力 -->
+                <input type="submit" value="Sign up">
+                </form>
+            <!-- トップページのリンクテキスト -->
+                <br>
+                <p><a href="{% url 'muu:index' %}">
+                登録をやめてトップページに戻る</a>
+                </p>
+            </dv>
+            </dv>
+        </dv>
+        {% endblock %}        
+        <!-- Footer-->
+        {% block footer %}
+
+        {% endblock %}
+    </body>
+</html>
